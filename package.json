@@ -1,0 +1,16 @@
+{
+  "name": "ado-agent-health-disk-reports",
+  "version": "1.0.0",
+  "description": "Azure DevOps self-hosted agent health, disk utilization, and Docker bloat reporting engine.",
+  "type": "module",
+  "main": "src/collector.mjs",
+  "scripts": {
+    "start": "node src/collector.mjs --sample",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "author": "Faraz Ahmed",
+  "license": "MIT"
+}
