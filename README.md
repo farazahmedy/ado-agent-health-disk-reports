@@ -50,9 +50,14 @@ ado-agent-health-disk-reports/
 │   ├── collect-agent-host-metrics.ps1     # Windows agent disk, _work folders, RAM & Docker telemetry
 │   └── collect-agent-host-metrics.sh      # Linux agent df, du -sh _work/*, memory & Docker telemetry
 ├── pipelines/
-│   └── scheduled-agent-health-report.yml  # Scheduled ADO pipeline publishing HTML report artifact
+│   ├── scheduled-agent-health-report.yml  # Scheduled ADO pipeline publishing HTML report artifact
+│   └── terraform-deploy.yml               # Multi-stage Terraform CI/CD deployment pipeline
 ├── infra/
-│   └── main.bicep                         # Storage Account (reports archive) + Log Analytics
+│   ├── versions.tf
+│   ├── variables.tf
+│   ├── main.tf                            # Storage Account + Container App Scheduled Job + Log Analytics
+│   ├── outputs.tf
+│   └── terraform.tfvars.example
 ├── tests/
 │   └── agent-reports.test.mjs
 ├── .env.example
@@ -70,4 +75,7 @@ npm test
 
 # Generate a sample report from local telemetry fixtures or live ADO org
 node src/collector.mjs --sample
+
+# Provision Azure Storage + Scheduled Collector Job via Terraform
+cd infra && cp terraform.tfvars.example terraform.tfvars && terraform init && terraform apply
 ```
